@@ -1,0 +1,30 @@
+# hidkvm 默认配置文件
+# 所有参数均可通过环境变量 (HIDKVM_*) 或命令行参数临时覆盖。
+
+[serial]
+# 留空或设为 "auto" 表示自动扫描 CH343 (VID_1A86&PID_55D3) 串口
+port = "auto"
+baudrate = 9600
+# 普通系统下的默认按键保持时长（毫秒）
+hold_ms = 40
+# BIOS/UEFI 模式下的推荐按键保持时长（毫秒，防止固件丢键）
+bios_hold_ms = 85
+# 连续打字时相邻字符间隔（毫秒）
+type_delay_ms = 30
+
+[video]
+# 留空或设为 "auto" 表示自动匹配 MS2130 / USB Capture 采集卡，绝不误选笔记本摄像头
+device = "auto"
+# 首选采集分辨率与格式（直连与预览服务默认使用；若不兼容将自动回退默认协商模式）
+width = 1920
+height = 1080
+fps = 30
+# mjpeg 在 USB 带宽和抓帧速度上更均衡；设为 "" 则交由 DirectShow 自动协商
+vcodec = "mjpeg"
+# 截图默认输出目录（相对于项目根目录）
+shots_dir = ".kvm_shots"
+
+[server]
+# 本地轻量预览/共享服务地址（运行 `hidkvm serve` 后，CLI 自动优先从此服务毫秒级取帧）
+host = "127.0.0.1"
+port = 18080

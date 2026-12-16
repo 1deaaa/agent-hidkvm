@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hidkvm"
+version = "0.1.0"
+description = "面向 AI Agent（Codex / Antigravity）的 USB 采集卡 + CH343/CH9329 硬件级 KVM CLI 工具"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pych9329-hid>=0.2.1",
+    "pyserial>=3.5",
+    "pillow>=10.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/1deaaa/agent-hidkvm"
+Repository = "https://github.com/1deaaa/agent-hidkvm"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+hidkvm = "hidkvm.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hidkvm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
