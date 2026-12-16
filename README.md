@@ -1,12 +1,12 @@
 # agent-hidkvm (`hidkvm`)
 
-面向 **OpenAI Codex CLI**、**Antigravity** 等支持 Agent Skills 的 AI 编程助手的硬件级实体机 KVM 控制工作区。
+面向支持 Agent Skills 的 AI 编程助手的硬件级实体机 KVM 控制工作区。
 
 借助 **MS2130 USB HDMI 视频采集卡**（视觉输入）+ **CH343 串口 / CH9329 USB HID 模拟键鼠**（硬件级输入），打开本文件夹即可直接让 AI Agent 查看并操控另一台物理电脑——包括 Windows/Linux 桌面、命令行、重装系统、引导菜单乃至 **BIOS / UEFI 固件界面**。
 
 ## 架构特点
 
-- **开箱即用的跨 Agent 规范**：根目录自带 `AGENTS.md`，并在 `.agents/skills/` 中内置 `kvm-control`（通用实体机闭环控制）与 `bios-navigation`（BIOS/UEFI 专项操作）双技能，**Codex CLI** 与 **Antigravity** 打开本目录即可自动发现。
+- **开箱即用的跨 Agent 规范**：根目录自带 `AGENTS.md`，并在 `.agents/skills/` 中内置 `kvm-control`（通用实体机闭环控制）。
 - **零常驻默认直连 + 可选同屏围观服务**：
   - 默认无需启动任何后台服务，CLI 直接按设备名精确绑定 `MS2130 Capture`（永不误拍笔记本自带摄像头），自动识别 `VID_1A86&PID_55D3`（CH343）串口。
   - 当你既想自己实时看着目标机画面、又想让 AI 随时抓帧操作时，可运行 `.\kvm.cmd serve` 启动极轻本地预览服务（`http://127.0.0.1:18080/`），解决 Windows 下 OBS 等软件与采集卡的独占冲突。
@@ -68,11 +68,9 @@ uv sync --extra dev
 
 所有默认参数均可在根目录 [kvm.toml](./kvm.toml) 中调整，也可通过环境变量（`HIDKVM_PORT`、`HIDKVM_VIDEO_DEVICE` 等）或命令行选项临时覆盖。
 
-> **关于 OBS 冲突提示**：Windows DirectShow 下物理采集卡同一时间仅允许一个程序打开。如果 `doctor` / `capture` 提示设备被 `obs64.exe` 占用，请关闭 OBS 中的采集卡源，或者直接用 `.\kvm.cmd serve` 提供的浏览器实时预览页面（也可以把 `http://127.0.0.1:18080/stream.mjpg` 添加为 OBS 的浏览器源，实现 OBS + AI 共存）。
+## 在AI中使用
 
-## 在 Codex / Antigravity 中使用
-
-克隆本仓库并完成 `uv sync` 后，直接用 **Codex CLI** 或 **Antigravity** 打开本项目根目录，直接下达自然语言任务即可，例如：
+克隆本仓库并完成 `uv sync` 后，直接用 AI打开本项目根目录，直接下达自然语言任务即可，例如：
 - “帮我先看一下目标机现在屏幕上是什么画面”
 - “帮我重启目标机进入 BIOS，查看虚拟化（SVM / VT-x）有没有开启，先截图给我看，确认后再修改”
 - “帮我在目标机打开 PowerShell，查一下本机 IP 和磁盘空间”
